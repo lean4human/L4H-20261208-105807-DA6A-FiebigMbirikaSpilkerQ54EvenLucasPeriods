@@ -24,6 +24,30 @@
           "value": "该判据刻画了正指标零点存在时，偶模数下两种卢卡斯序列周期何时相等。三个精确值描述了这一范围内周期不相等的唯一情形。"
         }
       },
+      "review": {
+        "boundary_cases": "At m=4 and p divisible by four, V_1=0 and the periods differ. At m=4 with p=2 modulo four, V stays two and the positive-zero premise fails.",
+        "correspondence": {
+          "conclusion": "The periods coincide exactly outside m=4 and 4 dividing p whenever the entry point exists. In the exception the entry point and periods are 1, 4 and 2 respectively.",
+          "correspondence": "The manuscript and both portal translations agree with the exact target. The biconditional combines the source question's sufficiency claim and its stated exceptional failure.",
+          "definitions": "lucasPair implements the source recurrence at q=1. Its pair returns and first-coordinate zeros supply the two least positive statistics.",
+          "hypotheses": "The domain is even integer p and even modulus m>2, with p=0,2,−2 excluded by the source convention. The period criterion assumes a positive V-zero.",
+          "reviewer": "site-review-nnkQowdW3yMOZ5Ts9pUPiZ6gx8Qzo9I_8pjdti6m6Jw",
+          "scope": "The scope is v2 Question 5.4 at q=1, including both p residue classes modulo four and the author's exceptional values.",
+          "source_statement": "Fiebig, Mbirika and Spilker, arXiv:2408.14632v2, §5, Question 5.4, p. 32, read with Definitions 2.1, 2.7, 2.9, Conventions 2.2 and 2.10, and Corollary 3.13."
+        },
+        "dependencies": "The target imports Mathlib and defines its own recurrence and statistics. The later proof binds to the upstream LucasEvenPeriods theorem at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "p ranges over all admissible even integers and m over all even naturals greater than two. All sequence and witness indices in the frozen definitions are natural.",
+        "evidence": {
+          "audit_sha256": "292bdd699baf90917eb86e77a3f0a732b9848dc5b489e0041051178f2842f84f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2515ae8555ad37a7fcb524a765c24922036b7cf685d1732fefba0d3a558a251"
+        },
+        "nonvacuity": "The cases (p,m)=(4,4) and (p,m)=(6,6) both have a positive V-zero. The former has unequal periods and the latter has equal periods.",
+        "preparer": "site-publication-f0d17a5e4e437f13c686a88e63b558ff66d446b6",
+        "reviewer": "site-review-nnkQowdW3yMOZ5Ts9pUPiZ6gx8Qzo9I_8pjdti6m6Jw",
+        "source_sha256": "04ddeaee34cdd35f5e45b138e4df1d6cffd7a17b6bf2fd0a131686135546e39a",
+        "target_digest": "9af773676d66fe02700898f04d564b6717439fcc218559ed88eb89756c48fb15"
+      },
       "source": {
         "authors": [
           "Morgan Fiebig",
@@ -36,7 +60,7 @@
         "revision": "f0d17a5e4e437f13c686a88e63b558ff66d446b6",
         "sha256": "04ddeaee34cdd35f5e45b138e4df1d6cffd7a17b6bf2fd0a131686135546e39a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9af773676d66fe02700898f04d564b6717439fcc218559ed88eb89756c48fb15"
     }
   }
