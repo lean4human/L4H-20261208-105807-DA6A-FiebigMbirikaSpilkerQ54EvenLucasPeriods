@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105807-DA6A-FiebigMbirikaSpilkerQ54EvenLucasPeriods",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix $q=1$. Let $U=(U_n)_{n\\ge 0}$ and $V=(V_n)_{n\\ge 0}$ be the Lucas sequences given by $U_0=0$, $U_1=1$, $V_0=2$, $V_1=p$, and $S_{n+2}=pS_{n+1}-S_n$ for $S=U,V$. For either sequence let $\\pi_S(m)$ be the least positive integer $r$ such that $S_r\\equiv S_0$ and $S_{r+1}\\equiv S_1\\pmod m$. Let $e_V(m)$ be the least positive integer $r$ with $V_r\\equiv 0\\pmod m$, when such an index exists.\n\nWhen $p$ and $m$ are both even and $m>2$, is it true that, whenever $e_V(m)$ exists,\n$$\n\\pi_U(m)=\\pi_V(m)\n\\quad\\Longleftrightarrow\\quad\n\\neg\\bigl(m=4\\ \\land\\ p\\equiv 0\\pmod 4\\bigr)?\n$$\nIn the exceptional case $m=4$ and $p\\equiv 0\\pmod 4$, the question records the exact values $e_V(4)=1$, $\\pi_U(4)=4$ and $\\pi_V(4)=2$. The formal target includes this exceptional calculation.",
+          "title": "Fiebig–Mbirika–Spilker Question 5.4 on the unique exception to equal Lucas periods for even parameters and moduli",
+          "value": "The criterion identifies exactly how the existence of a positive zero controls the equality of two different Lucas periods at even moduli. The explicit values describe the sole failure of equality in that range."
+        },
+        "zh": {
+          "statement": "固定 $q=1$。设 $U=(U_n)_{n\\ge 0}$ 和 $V=(V_n)_{n\\ge 0}$ 是卢卡斯序列，初值为 $U_0=0$、$U_1=1$、$V_0=2$、$V_1=p$，两列都满足 $S_{n+2}=pS_{n+1}-S_n$。对任一序列 $S$，令 $\\pi_S(m)$ 为使 $S_r\\equiv S_0$ 且 $S_{r+1}\\equiv S_1\\pmod m$ 的最小正整数 $r$。若存在使 $V_r\\equiv 0\\pmod m$ 的正整数 $r$，令 $e_V(m)$ 为其中最小者。\n\n当 $p,m$ 都为偶数且 $m>2$ 时，若 $e_V(m)$ 存在，是否总有\n$$\n\\pi_U(m)=\\pi_V(m)\n\\quad\\Longleftrightarrow\\quad\n\\neg\\bigl(m=4\\ \\land\\ p\\equiv 0\\pmod 4\\bigr)?\n$$\n对 $m=4$ 且 $p\\equiv 0\\pmod 4$ 的例外，原题给出的精确值是 $e_V(4)=1$、$\\pi_U(4)=4$ 和 $\\pi_V(4)=2$。 形式化目标也包含对这个例外的计算。",
+          "title": "Fiebig–Mbirika–Spilker 问题 5.4：偶参数与偶模数下卢卡斯序列周期相等的唯一例外",
+          "value": "该判据刻画了正指标零点存在时，偶模数下两种卢卡斯序列周期何时相等。三个精确值描述了这一范围内周期不相等的唯一情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Morgan Fiebig",
+          "aBa Mbirika",
+          "Jürgen Spilker"
+        ],
+        "locator": "§5, Question 5.4, p. 32 (printed and PDF page), in arXiv:2408.14632v2.",
+        "path": "README.md",
+        "prior_credit": "Fiebig, Mbirika and Spilker posed Question 5.4 and reported the modulus-four values. Their Corollary 3.13, whose underlying criterion is attributed to correspondence between aBa Mbirika and Christian Ballot, proves equality when an entry point exists and either p or m is odd. At the fixed TrureTuring commit, LucasEvenPeriods.even_lucas_periods proves the exact equality criterion whenever a positive V-zero exists, for even p and m > 2 with even m and unit q. Specializing q to 1 yields the criterion here. The submitted formalization also derives the three exceptional values from the recurrence.",
+        "revision": "f0d17a5e4e437f13c686a88e63b558ff66d446b6",
+        "sha256": "04ddeaee34cdd35f5e45b138e4df1d6cffd7a17b6bf2fd0a131686135546e39a"
+      },
+      "state": "preparing",
+      "target_digest": "9af773676d66fe02700898f04d564b6717439fcc218559ed88eb89756c48fb15"
+    }
+  }
 }
