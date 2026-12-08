@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameter $p$ is an even integer and $m$ is an even integer greater than $2$. Under the paper's nondegeneracy convention, $p\\notin\\{0,2,-2\\}$ in this even, $q=1$ setting.",
+      "id": "domain",
+      "lean_fragment": "∀ (p : ℤ) (m : ℕ), Even p → Even m → 2 < m →\n    p ≠ 0 → p ≠ 2 → p ≠ -2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $q=1$. Let $U=(U_n)_{n\\ge 0}$ and $V=(V_n)_{n\\ge 0}$ be the Lucas sequences given by $U_0=0$, $U_1=1$, $V_0=2$, $V_1=p$, and $S_{n+2}=pS_{n+1}-S_n$ for $S=U,V$.",
+      "id": "recurrence",
+      "lean_fragment": "def lucasPair {m : ℕ} (p a b : ZMod m) : ℕ → ZMod m × ZMod m\n  | 0 => (a, b)\n  | n + 1 =>\n    let (x, y) := lucasPair p a b n\n    (y, p * y - x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For either sequence let $\\pi_S(m)$ be the least positive integer $r$ such that $S_r\\equiv S_0$ and $S_{r+1}\\equiv S_1\\pmod m$.",
+      "id": "period",
+      "lean_fragment": "sInf {r : ℕ | 0 < r ∧ lucasPair p a b r = (a, b)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $e_V(m)$ be the least positive integer $r$ with $V_r\\equiv 0\\pmod m$, when such an index exists.",
+      "id": "entry-point",
+      "lean_fragment": "sInf {r : ℕ | 0 < r ∧ (lucasPair p 2 p r).1 = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\pi_U(m)=\\pi_V(m)\n\\quad\\Longleftrightarrow\\quad\n\\neg\\bigl(m=4\\ \\land\\ p\\equiv 0\\pmod 4\\bigr)?\n$$",
+      "id": "criterion",
+      "lean_fragment": "((∃ r : ℕ, 0 < r ∧ (lucasPair P 2 P r).1 = 0) →\n      (lucasPeriod P 0 1 = lucasPeriod P 2 P ↔ ¬ (m = 4 ∧ (4 : ℤ) ∣ p)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the exceptional case $m=4$ and $p\\equiv 0\\pmod 4$, the question records the exact values $e_V(4)=1$, $\\pi_U(4)=4$ and $\\pi_V(4)=2$.",
+      "id": "exception",
+      "lean_fragment": "((m = 4 ∧ (4 : ℤ) ∣ p) →\n      lucasVEntry P = 1 ∧ lucasPeriod P 0 1 = 4 ∧ lucasPeriod P 2 P = 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0d17a5e4e437f13c686a88e63b558ff66d446b6",
+  "reading": {
+    "en": {
+      "contribution": "For q=1 and even p,m with m>2, the proposition asserts equality whenever a positive companion zero exists, with the unique exception m=4 and 4 dividing p. It gives the entry point and both periods in that exception.",
+      "credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker, arXiv:2408.14632v2, §5, Question 5.4, p. 32, https://arxiv.org/html/2408.14632v2#S5.Thmtheorem4. Their Theorem 3.12 credits correspondence between aBa Mbirika and Christian Ballot for the preceding criterion. TrureTuring supplies the later even-parameter proof at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Corollary 3.13 derives equality of the two Lucas periods from a positive companion zero when p or m is odd. Question 5.4 asks how far the criterion extends when both are even.",
+      "statement": "Fix $q=1$. Let $U=(U_n)_{n\\ge 0}$ and $V=(V_n)_{n\\ge 0}$ be the Lucas sequences given by $U_0=0$, $U_1=1$, $V_0=2$, $V_1=p$, and $S_{n+2}=pS_{n+1}-S_n$ for $S=U,V$. For either sequence let $\\pi_S(m)$ be the least positive integer $r$ such that $S_r\\equiv S_0$ and $S_{r+1}\\equiv S_1\\pmod m$. Let $e_V(m)$ be the least positive integer $r$ with $V_r\\equiv 0\\pmod m$, when such an index exists.\n\nWhen $p$ and $m$ are both even and $m>2$, is it true that, whenever $e_V(m)$ exists,\n$$\n\\pi_U(m)=\\pi_V(m)\n\\quad\\Longleftrightarrow\\quad\n\\neg\\bigl(m=4\\ \\land\\ p\\equiv 0\\pmod 4\\bigr)?\n$$\nIn the exceptional case $m=4$ and $p\\equiv 0\\pmod 4$, the question records the exact values $e_V(4)=1$, $\\pi_U(4)=4$ and $\\pi_V(4)=2$. The formal target includes this exceptional calculation.",
+      "title": "Fiebig–Mbirika–Spilker Question 5.4 on the unique exception to equal Lucas periods for even parameters and moduli"
+    },
+    "zh": {
+      "contribution": "固定 q=1，取偶整数 p 和大于 2 的偶模数 m。若伴随序列有正指标零点，则两列周期相等的唯一例外是 m=4 且 4 整除 p。题面也给出例外时的入点和两个周期。",
+      "credit": "Morgan Fiebig、aBa Mbirika 与 Jürgen Spilker 在 arXiv:2408.14632v2 第 5 节第 32 页提出问题 5.4。此前定理 3.12 的判据归功于 aBa Mbirika 与 Christian Ballot 的通信。双偶情形的后续证明见 TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1。",
+      "motivation": "推论 3.13 说明，当伴随序列有正指标零点且 p 或 m 为奇数时，两列周期相等。问题 5.4 追问 p 和 m 都为偶数时判据的适用范围。",
+      "statement": "固定 $q=1$。设 $U=(U_n)_{n\\ge 0}$ 和 $V=(V_n)_{n\\ge 0}$ 是卢卡斯序列，初值为 $U_0=0$、$U_1=1$、$V_0=2$、$V_1=p$，两列都满足 $S_{n+2}=pS_{n+1}-S_n$。对任一序列 $S$，令 $\\pi_S(m)$ 为使 $S_r\\equiv S_0$ 且 $S_{r+1}\\equiv S_1\\pmod m$ 的最小正整数 $r$。若存在使 $V_r\\equiv 0\\pmod m$ 的正整数 $r$，令 $e_V(m)$ 为其中最小者。\n\n当 $p,m$ 都为偶数且 $m>2$ 时，若 $e_V(m)$ 存在，是否总有\n$$\n\\pi_U(m)=\\pi_V(m)\n\\quad\\Longleftrightarrow\\quad\n\\neg\\bigl(m=4\\ \\land\\ p\\equiv 0\\pmod 4\\bigr)?\n$$\n对 $m=4$ 且 $p\\equiv 0\\pmod 4$ 的例外，原题给出的精确值是 $e_V(4)=1$、$\\pi_U(4)=4$ 和 $\\pi_V(4)=2$。 形式化目标也包含对这个例外的计算。",
+      "title": "Fiebig–Mbirika–Spilker 问题 5.4：偶参数与偶模数下卢卡斯序列周期相等的唯一例外"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105807-DA6A-FiebigMbirikaSpilkerQ54EvenLucasPeriods",
+  "review_scope": {
+    "boundary_cases": "At m=4 and p divisible by four, V_1=0 and the periods differ. At m=4 with p=2 modulo four, V stays two and the positive-zero premise fails.",
+    "correspondence": {
+      "conclusion": "The periods coincide exactly outside m=4 and 4 dividing p whenever the entry point exists. In the exception the entry point and periods are 1, 4 and 2 respectively.",
+      "correspondence": "The manuscript and both portal translations agree with the exact target. The biconditional combines the source question's sufficiency claim and its stated exceptional failure.",
+      "definitions": "lucasPair implements the source recurrence at q=1. Its pair returns and first-coordinate zeros supply the two least positive statistics.",
+      "hypotheses": "The domain is even integer p and even modulus m>2, with p=0,2,−2 excluded by the source convention. The period criterion assumes a positive V-zero.",
+      "reviewer": "site-review-nnkQowdW3yMOZ5Ts9pUPiZ6gx8Qzo9I_8pjdti6m6Jw",
+      "scope": "The scope is v2 Question 5.4 at q=1, including both p residue classes modulo four and the author's exceptional values.",
+      "source_statement": "Fiebig, Mbirika and Spilker, arXiv:2408.14632v2, §5, Question 5.4, p. 32, read with Definitions 2.1, 2.7, 2.9, Conventions 2.2 and 2.10, and Corollary 3.13."
+    },
+    "dependencies": "The target imports Mathlib and defines its own recurrence and statistics. The later proof binds to the upstream LucasEvenPeriods theorem at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "p ranges over all admissible even integers and m over all even naturals greater than two. All sequence and witness indices in the frozen definitions are natural.",
+    "nonvacuity": "The cases (p,m)=(4,4) and (p,m)=(6,6) both have a positive V-zero. The former has unequal periods and the latter has equal periods.",
+    "preparer": "site-publication-f0d17a5e4e437f13c686a88e63b558ff66d446b6",
+    "reviewer": "site-review-nnkQowdW3yMOZ5Ts9pUPiZ6gx8Qzo9I_8pjdti6m6Jw",
+    "source_sha256": "04ddeaee34cdd35f5e45b138e4df1d6cffd7a17b6bf2fd0a131686135546e39a",
+    "target_digest": "9af773676d66fe02700898f04d564b6717439fcc218559ed88eb89756c48fb15"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Morgan Fiebig",
+      "aBa Mbirika",
+      "Jürgen Spilker"
+    ],
+    "locator": "§5, Question 5.4, p. 32 (printed and PDF page), in arXiv:2408.14632v2.",
+    "path": "README.md",
+    "prior_credit": "Fiebig, Mbirika and Spilker posed Question 5.4 and reported the modulus-four values. Their Corollary 3.13, whose underlying criterion is attributed to correspondence between aBa Mbirika and Christian Ballot, proves equality when an entry point exists and either p or m is odd. At the fixed TrureTuring commit, LucasEvenPeriods.even_lucas_periods proves the exact equality criterion whenever a positive V-zero exists, for even p and m > 2 with even m and unit q. Specializing q to 1 yields the criterion here. The submitted formalization also derives the three exceptional values from the recurrence.",
+    "revision": "f0d17a5e4e437f13c686a88e63b558ff66d446b6",
+    "sha256": "04ddeaee34cdd35f5e45b138e4df1d6cffd7a17b6bf2fd0a131686135546e39a"
+  },
+  "source_digest": "04ddeaee34cdd35f5e45b138e4df1d6cffd7a17b6bf2fd0a131686135546e39a",
+  "sources": {
+    "README.md": {
+      "sha256": "04ddeaee34cdd35f5e45b138e4df1d6cffd7a17b6bf2fd0a131686135546e39a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The consecutive terms of the recurrence for `q = 1` modulo `m`. -/\ndef lucasPair {m : ℕ} (p a b : ZMod m) : ℕ → ZMod m × ZMod m\n  | 0 => (a, b)\n  | n + 1 =>\n    let (x, y) := lucasPair p a b n\n    (y, p * y - x)\n\n/-- The least positive return of the initial pair, as in Definition 2.7. -/\nnoncomputable def lucasPeriod {m : ℕ} (p a b : ZMod m) : ℕ :=\n  sInf {r : ℕ | 0 < r ∧ lucasPair p a b r = (a, b)}\n\n/-- The least positive zero of the companion sequence when a positive zero exists. -/\nnoncomputable def lucasVEntry {m : ℕ} (p : ZMod m) : ℕ :=\n  sInf {r : ℕ | 0 < r ∧ (lucasPair p 2 p r).1 = 0}\n\n/-- Fiebig–Mbirika–Spilker, Question 5.4, with the exact values at modulus four. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℤ) (m : ℕ), Even p → Even m → 2 < m →\n    p ≠ 0 → p ≠ 2 → p ≠ -2 →\n    let P : ZMod m := p\n    ((∃ r : ℕ, 0 < r ∧ (lucasPair P 2 P r).1 = 0) →\n      (lucasPeriod P 0 1 = lucasPeriod P 2 P ↔ ¬ (m = 4 ∧ (4 : ℤ) ∣ p))) ∧\n    ((m = 4 ∧ (4 : ℤ) ∣ p) →\n      lucasVEntry P = 1 ∧ lucasPeriod P 0 1 = 4 ∧ lucasPeriod P 2 P = 2)\n",
+    "state": "preparing",
+    "target_digest": "9af773676d66fe02700898f04d564b6717439fcc218559ed88eb89756c48fb15"
+  },
+  "target_id": "proposition"
+}
