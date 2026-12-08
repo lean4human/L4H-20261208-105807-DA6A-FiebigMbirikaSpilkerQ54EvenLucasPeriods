@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound excludes m=2. Convention 2.2 excludes p=±1 as well for q=1, and evenness already excludes that pair.",
+      "clause": "domain",
+      "conclusion": "All admissible parameters enter both the conditional period criterion and the exceptional computation.",
+      "definitions": "Even on the integers and on the naturals expresses divisibility by two. The three inequalities on p enforce the nondegenerate range at q=1.",
+      "dependencies": "Definition 2.1 and Conventions 2.2 and 2.10 determine the inherited assumptions. The recurrence fixes the coefficient of the subtracted term to one.",
+      "hypotheses": "Question 5.4 fixes q=1 and requires both p and m even with m>2. Gcd(p,1) and gcd(1,m) are both one.",
+      "nonvacuity": "The choice p=4 and m=4 satisfies every outer hypothesis. The choice p=6 and m=6 also satisfies them.",
+      "quantifiers": "Every integer p and natural m enter the target. A modulus greater than two is positive, so the natural type represents the entire source range.",
+      "scope_and_credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker, arXiv:2408.14632v2, Question 5.4 and the preceding definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=4 and p=0 modulo four the rule becomes (x,y) ↦ (y,−x). At p=2 modulo four the V pair (2,2) is fixed.",
+      "clause": "recurrence",
+      "conclusion": "Induction on n identifies the pair with the two successive terms of Definition 2.1 after reducing modulo m.",
+      "definitions": "At index zero it returns the initial pair. The successor rule sends (x,y) to (y,P*y-x) with P the reduction of the integer p.",
+      "dependencies": "Integer reduction to ZMod m respects multiplication and subtraction. The recurrence therefore commutes with reduction at each index.",
+      "hypotheses": "The two specializations start at (0,1) and (2,P), and q=1 puts exactly x in the term being subtracted.",
+      "nonvacuity": "The recurrence defines both sequences from their two initial terms for every admissible modulus.",
+      "quantifiers": "The pair records consecutive terms at every natural index n for each of the two starting pairs over ZMod m.",
+      "scope_and_credit": "Definition 2.1 of the fixed paper supplies the recurrence and the initial terms. The q=−1 recurrence belongs to Question 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality on r excludes the trivial initial return. A constant pair has least positive period one.",
+      "clause": "period",
+      "conclusion": "The two calls to lucasPeriod are precisely the two least positive periods in the source.",
+      "definitions": "The pair equality imposes both congruences in Definition 2.7, and sInf is the least element of this nonempty subset of the naturals.",
+      "dependencies": "Definition 2.7 uses successive terms. The pair formulation represents both in one equality over the residue ring.",
+      "hypotheses": "Since m>2, the pair space is finite. The update has inverse (x,y) ↦ (P*x−y,x), so the finite orbit of the initial pair has a positive return.",
+      "nonvacuity": "Finiteness and invertibility guarantee positive returns for both initial pairs throughout the source domain.",
+      "quantifiers": "The candidate return indices r are all positive natural numbers for each fixed parameter and initial pair.",
+      "scope_and_credit": "Fiebig, Mbirika and Spilker, §2.3, Definition 2.7. The period concerns the full recurrence rather than the first zero index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=2 modulo four and m=4 the companion sequence is constantly two, so the positive-zero premise fails. At p=0 modulo four it is satisfied by r=1.",
+      "clause": "entry-point",
+      "conclusion": "The minimum agrees with Definition 2.9 wherever the entry point exists. The criterion depends only on the existence of such an index.",
+      "definitions": "The first coordinate of the companion pair is V_r modulo m. The equality to zero says exactly that m divides V_r.",
+      "dependencies": "Corollary 3.13 assumes exactly the existence of e_V(m). Question 5.4 asks to extend that result into the even-even range.",
+      "hypotheses": "The criterion carries a separate existential positive-zero hypothesis in the frozen target. The exact-value clause evaluates the minimum in a case with V_1=0.",
+      "nonvacuity": "For p=6 and m=6, V_1 is divisible by m. For p=4 and m=4, r=1 is also a witness.",
+      "quantifiers": "The entry point ranges over positive natural r. Its existence means there is at least one r in the displayed set.",
+      "scope_and_credit": "Definition 2.9 and page 32 are the source for the entry condition and its explicit evaluation in the exception.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every even integer p is in exactly one of the two residue classes modulo four. The unique excluded combination is m=4 and the zero residue class.",
+      "clause": "criterion",
+      "conclusion": "The paper asks for equality outside the singular case and supplies inequality in that case. Together these are the stated biconditional on the positive-zero domain.",
+      "definitions": "For integer p, congruence to zero modulo four is equivalent to integer divisibility by four. The conjunction identifies the modulus and residue class of the exception.",
+      "dependencies": "The criterion uses the return periods in Definition 2.7 and the zero condition in Definition 2.9. Its formal verification specializes the fixed upstream theorem to the integer unit one.",
+      "hypotheses": "The question inherits the companion zero condition and explicitly specializes the Corollary 3.13 extension to q=1 with both parameters even.",
+      "nonvacuity": "For p=6 and m=6 the sequences both return first after four steps and e_V=1. The choice p=4 and m=4 gives unequal periods with e_V=1.",
+      "quantifiers": "At every admissible p,m the criterion applies if any positive-index companion term is zero modulo m.",
+      "scope_and_credit": "Question 5.4, p. 32. The source paper attributes the preceding Theorem 3.12 criterion to correspondence of aBa Mbirika and Christian Ballot. The even-even equality criterion was proved later in TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=2 modulo four the V pair stays (2,2), so this separate case has no entry point and is outside the exception.",
+      "clause": "exception",
+      "conclusion": "V first reaches zero at index one, the U pair first returns at four, and the V pair first returns at two. All three exact values are in the target.",
+      "definitions": "The recurrence modulo four sends (x,y) to (y,−x). The U pair follows (0,1),(1,0),(0,3),(3,0),(0,1). The V pair follows (2,0),(0,2),(2,0).",
+      "dependencies": "The computation uses only the initial pairs and the recurrence over ZMod 4. The submitted Lean proof checks the positive return and excludes every smaller positive index.",
+      "hypotheses": "The exception specifies m=4 and 4 dividing p. This gives V_1=0 and therefore assures entry-point existence directly.",
+      "nonvacuity": "The integer p=4 is even and nondegenerate at q=1, and m=4 is allowed. The displayed cycles apply to that example.",
+      "quantifiers": "Every admissible p divisible by four with modulus four has the three same statistics, since the reduced parameter is zero.",
+      "scope_and_credit": "Question 5.4 reports these values on page 32. The later Lean submission proves the values for the frozen definitions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2515ae8555ad37a7fcb524a765c24922036b7cf685d1732fefba0d3a558a251",
+  "repository": "lean4human/L4H-20261208-105807-DA6A-FiebigMbirikaSpilkerQ54EvenLucasPeriods",
+  "reviewer_operation": "site-review-nnkQowdW3yMOZ5Ts9pUPiZ6gx8Qzo9I_8pjdti6m6Jw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source is arXiv:2408.14632v2, 25 December 2024, §5, Question 5.4, printed and PDF p. 32. The same paragraph appeared as Question 5.3 in v1, with the preceding corollary numbered 3.12 there. Definition 2.1 and Conventions 2.2 and 2.10 give the recurrence and domain. Definitions 2.7 and 2.9 specify the least positive pair return and least positive zero. Corollary 3.13 assumes e_V(m) exists and proves equality in the range where p or m is odd. The question asks to extend its conclusion into the even-even q=1 range with m>2, except for m=4 and p divisible by four, and states the three exceptional values. The period biconditional expresses the sufficiency direction requested in the paper together with its explicit exceptional inequality. The natural type of the modulus and indices represents the full positive domain, and the exclusion of p=0,2,−2 carries the nondegeneracy convention in this setting. The frozen English manuscript and both portal languages match these clauses. Conjecture 5.2 concerns descent of U, Question 5.3 in v2 fixes q=−1, and Question 5.5 asks for a criterion about vertical slices of V.",
+  "source_digest": "04ddeaee34cdd35f5e45b138e4df1d6cffd7a17b6bf2fd0a131686135546e39a",
+  "target_id": "proposition"
+}
